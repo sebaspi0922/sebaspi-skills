@@ -1,161 +1,121 @@
 ---
 name: no-ai-look-ui
-description: Use whenever you create or polish a web page, UI, landing, dashboard, form or visual component (HTML/CSS, React, Tailwind) so it does not look AI-generated. Gives principles, a table of "AI tells" with what to do instead, concrete defaults, a review mode for existing UI, and a final checklist.
+description: Use whenever you create or polish a web page, UI, mobile app screen, landing, dashboard, form or visual component (HTML/CSS, React, Tailwind, Compose) so it does not look AI-generated. Brief and art direction from the subject, real references, variants, screenshot critique loop, the current "model default" clusters and a final checklist.
 license: MIT
 ---
 
 # UI without the AI look
 
-A model with no direction produces the average of what it has seen: Inter, a violet gradient, rounded card with a
-shadow, an icon in a colored square, an UPPERCASE eyebrow label, pills, an indigo button. That is what people
-recognize as "made by AI". The fix is not another trendy trick; it is **deciding on purpose** and removing
-everything that has no reason to be there.
+With no direction, a model returns the average of what it has seen ("distributional convergence", Anthropic).
+**Banning clichés is not enough**: the model jumps to the next one. First it was Inter + a violet gradient; in
+2026 it is cream + serif + terracotta, and near-black + one accent + monospace labels + hairlines. Published tests
+show that character comes from **a brief with positive direction, real references, exploring variants and looking
+at screenshots**. And what keeps the "AI kit" away is still **removing**: in our own A/B test, the more
+"expressive" version (chips, progress rings, a summary card) was the one judged AI-made. You need both.
+Sources and tests: `references/sources.md`.
 
-New UI: sections 1, 2, 4 and 5, then the checklist. Existing UI: review mode (section 3).
+New UI: steps 1–6. Existing UI: "Review mode". Dark screens or mobile apps: `references/dark-mode-and-mobile.md`.
+Copy-paste prompts: `references/prompts.md`.
 
-## 1. Before writing CSS (2 minutes, in writing)
-1. **For whom and for what**: one sentence. What must the person do on this screen? One priority.
-2. **The hero element**: the most specific thing in this case (the command, the number, the photo, the text).
-   It leads; everything else is subordinate. Color and detail go there. Nav, backgrounds, borders and labels stay quiet.
-3. **Character and signature**: two or three concrete words taken from the product (calm, exact, a bit warm).
-   "Clean, modern, sleek, minimal, premium" don't count: they describe any template. One detail only this product
-   would have, repeated consistently. If there is a real brand (logo, color, chosen type), build around it.
-   Gradients, glow or sparkles are not a brand.
-4. **Minimal token plan**: 4-6 colors with a role, 1-2 type families, a size scale, a spacing scale, 1-2 radii.
-   If there is a `DESIGN.md` or existing styles, use them and don't invent.
-5. Check the plan against the tells (section 4). If it hits one, change it before building.
+## 1. Brief (written, before opening the editor)
+- **Concrete subject, audience and main task** in one sentence. If the request doesn't say, propose one.
+- **Surface type.** Product (operate, monitor, configure) or persuasion (landing, portfolio). Product UI has no
+  hero, no brochure lines and no decorative cards: it opens straight into the work, dense but organized.
+  Heroes belong to persuasion surfaces only.
+- **Real content**: which data, names, states and text it really shows. List the sections or screens; anything
+  not on the list is not added. No invented testimonials, customer logos or numbers.
+- **What rules**: if there is a brand, `DESIGN.md`, tokens or components in the repo, read and respect them.
+  The brief's own words always win.
 
-## 2. Principles
-- **Remove before adding.** Every box, border, icon, label and color must earn its place. If deleting it loses no
-  information, it goes. Don't swap one ornament for another (glass, grain, neon, bento).
-- **Hierarchy through size, weight, color and space, not containers.** Group by proximity (close = related, more
-  air between groups). Emphasize by lowering what competes, not by shouting louder.
-- **One accent voice.** Neutrals plus one accent used with meaning (primary action, selection, the number that
-  matters). Status colors (ok/error) only for a real state, and always with text, never color alone.
-- **Quiet chrome, one rich moment.** Color spread over backgrounds, buttons and labels is the template.
-  Richness goes into one or two pieces of real content (a clear chart, the real object, the key number).
-- **Typography with intent.** Type is the personality. Clear scale, comfortable leading, 45-75 character measure.
-  Mix weights and sizes before adding families.
-- **Real content, not filler.** Headlines, numbers, empty states and the hero come from this product: what it does,
-  for whom, with its data. "Welcome back", "AI insights", "$123,456", "[X]", "10,000+ teams" or "10x faster" are
-  not content. If the data isn't there, remove it. Never invent features, claims or names, never rename the product.
-  If swapping the product name would make the screen fit another product, the copy is not ready.
-- **Concrete, human copy.** Verbs that say what happens ("Run", "Save token"), errors that explain how to fix them,
-  zero brochure enthusiasm. Short labels ("Search", not "Search for anything…"). A change says against what
-  ("+12% vs last month").
-- **Craft in the details.** Focus, loading, error and empty states; 44 px touch targets; a designed dark mode (not
-  inverted); tabular numbers; a real `…`; no layout shift on load.
-- **Function first.** Validation, errors next to the field, accessibility. A pretty UI that breaks is slop.
+## 2. Real references (5 minutes; don't skip it for anything new)
+- Collect 3–5 screenshots of real products or sites that already solved **the same problem** (same screen,
+  industry or tone). Where to look, by product type: `references/references.md`.
+- Take **one** concrete decision from each (how it groups, how it uses color, how big the main thing is).
+  Mix several sources; never clone a brand.
+- To turn a reference into words, use the "extract visual language" prompt in `references/prompts.md`.
 
-## 3. Review mode (existing UI)
-Judge what is visible, not only the code. If you can open the app or file, take a screenshot before editing. One fast pass.
+## 3. Art direction (before code)
+1. **Three moods taken from the subject's physical world** (materials, place, time of day, trade). Write down
+   your first instinct and drop it if any product in the category would land there (tech teal, artisanal cream, gamer neon).
+2. **Token plan**: 4–6 named colors with roles, 1–2 families with roles, a type scale with one big jump, radii,
+   spacing and one motion idea. Layout as ASCII or one sentence, with alignment.
+3. **One memorable thing** specific to this product (the photo of the real object, an interaction, a typographic
+   move). Everything else stays quiet: spend boldness in one place. In product UI the memorable thing is usually
+   how the content itself reads, not a new widget: "big number + small label + stats" is exactly the default
+   treatment Anthropic asks to avoid.
+4. **Test against the average**: "would I land here for any similar request?" If yes, change that part and say
+   what you changed. Check the "Model defaults" table below.
 
-1. **Detect.** Walk section 4. One line per tell, with where it is.
-2. **Prioritize.**
-   - Many tells across color, type, icons and copy: full pass, in the order below.
-   - Few, and there is a real brand: fix only what you detected. Don't change that brand's palette, type or layout.
-   - None: say so and stop. Don't touch a good screen just to make it look different.
-3. **Fix** the whole screen before the next step: spacing → color → icons → copy and real content → typography →
-   layout → details → motion. Rhythm first, because everything reads differently once it lines up. Copy before
-   type, because headline length decides its size.
-4. **Verify.** New screenshot. Compare with the step-1 list. Whatever remains gets fixed. Short report: direction,
-   before/after, and what changed in each step.
+## 4. Explore before choosing (anything new or not yet approved)
+- 3 variants in separate files: **conservative** (close to what exists), **best reading of the brief**,
+  **divergent** (more risk). Or an intensity spectrum of one idea, from minimal to outlandish.
+- They must differ in composition, type and use of color, not only hue. Screenshots side by side; the owner picks.
+- Keep the versions (`v1`, `v2`…): a piece of a discarded variant can be rescued later.
+- To tune color or type, an in-page "playground" with controls beats asking for changes one by one.
 
+## 5. Build
+- **Remove before adding.** Every box, chip, icon, border, label and color must earn its place; if deleting it
+  loses no information, it goes. Hierarchy through size, weight, space and order, not containers. Don't swap one
+  ornament for another (glass for chips, shadows for rings). In product UI this matters more than being "expressive".
+- Tokens first (`:root`/`@theme`, or the toolkit theme). No loose hex values or stock palette classes.
+- Type chosen for the subject. Avoid Inter/Roboto/Arial/system-ui "just because" and the reflex replacements
+  (Space Grotesk, Geist, Fraunces). Two families max; figures with `tabular-nums`, not a third monospace face.
+- With shadcn, Tailwind or Lovable, **replace** the theme instead of extending it: their stock values (indigo,
+  `shadow-sm`, `rounded-xl` and, in Lovable's system prompt, `--primary-glow`, `--gradient-primary`,
+  `--shadow-glow`, `transition: all`) are where several tells come from.
+- Cards only for repeated or tappable items. Sections as bands or flat layout; never a card inside a card.
+- Complete states: loading, empty, error, success, offline. Visible focus, targets ≥ 44 px (48 dp on Android),
+  AA contrast in both modes, inputs ≥ 16 px on mobile web.
+- Motion: one orchestrated entrance or none; everything else answers an action (open, confirm, drag). Explicit
+  properties (never `transition: all`), 140–240 ms, respect `prefers-reduced-motion`.
+
+## 6. Look (mandatory): screenshot → critique → fix
+Reading the code finds structural bugs; **screenshots find the rest** (cut-off text, collisions, overflow,
+hierarchy). Procedure, commands and craft checklist: `references/visual-review.md`.
+1. Screenshot at 390 px and 1440 px (or the real device size), light and dark if both exist.
+2. **Critique without editing**: at most 8 problems, worst first, each with what you see and the rule it breaks.
+3. Fix that list and screenshot again. Three passes: structure → type and spacing → AI tells.
+4. If a problem comes back twice, write it down as a project rule (`AGENTS.md`/`DESIGN.md`).
+
+## Model defaults (don't use them unless the brief asks)
+| Cluster | What it looks like | Instead |
+|---|---|---|
+| SaaS 2023-25 | Inter, violet/indigo gradient, centered hero + 3 icon cards, stats strip, glass, blobs | Palette and type from the subject; the real product as the lead; one real number or none |
+| Card kit | Everything in identical cards, same radius and soft shadow, icon in a colored square | Flat layout, one lead piece, space or lines to group |
+| Template chrome | UPPERCASE eyebrow, "New" pill above the H1, `01/02/03` on non-sequences, "A · B · C", → on every button, "LIVE" dot | Start with the heading; metadata in a sentence; number only real steps |
+| Editorial cream (2026) | ~`#F4F1EA` background, high-contrast serif, one italic or colored word, terracotta accent ~`#D97757` | Only if the subject calls for it |
+| "Tech" dark (2026) | Near-black + acid or neon accent, labels and codes in monospace, hairlines everywhere, glow or aurora behind | Surface ladder, accent with meaning and no glow, mono only for code; tinting neutrals toward the brand is optional |
+| Dashboard kit (in apps) | Summary card with a giant number + mini chart + dot legend; status chips or pills ("Damage", "Next", "New"); progress rings; tinted alert banner; label/value metadata columns; the same figure repeated 3 times | The list or the content leads. State in the sentence, color only on the word ("Missing: stove knob, burner 3"). Each figure once |
+| Brochure copy | "Supercharge", "Unlock", "seamless", "Welcome back", invented numbers and testimonials | What it does, for whom, with real data; if the data is missing, remove it |
+| Template motion | Fade-up on every section, hover-lift on every card, `transition-all` | One entrance or none; motion that answers actions |
+
+These are not absolute bans: any of them is fine if the subject justifies it and the plan says so.
+
+## Copy inside the UI
+- Concrete verbs on buttons ("Save report", not "Submit"); the confirmation reuses the verb ("Report saved").
+- In product UI, headings say what the area is ("Pending rooms"), not slogans.
+- Errors say what happened and how to fix it, without apologizing. Empty states invite the next action.
+- Sentence case, no exclamation marks or emojis, no em-dash habit or "It's not X. It's Y." sentences.
+
+## Review mode (existing UI)
+1. Screenshot before touching anything (step 6.1).
+2. Critique without editing against the defaults table, the brief and `references/visual-review.md`.
+   - Many tells: the problem is almost always composition or direction. Do steps 1–3 for that screen instead of
+     recoloring: new colors on a template layout don't fix it.
+   - Few, and there is a real brand: fix only what you detected. None: say so and stop.
+3. Fix in this order: composition → spacing → color → copy and real content → type → details → motion.
+4. Screenshot after and compare with the list. Short report: before/after and what changed.
 Keep features, real content and section order.
 
-## 4. AI tells → what to do instead
-| Tell | Instead |
-|---|---|
-| Hue-to-hue gradient (especially violet/indigo) on buttons, backgrounds, text or logo | Solid color. The product accent, or ink. Exception: one step within the same neutral (active row) |
-| `indigo-500/600` as the primary button | Button in text ink or the product's own accent |
-| Five nearly identical grays or lavenders; everything highlighted | Three text roles (primary, secondary, muted) from one ramp. One accent, used once or twice |
-| Everything inside a shadowed card; cards inside cards | Flat page; group with space and, if needed, a thin line |
-| Thin border plus wide shadow, neon border, colored shadow | Only one: a thin line (text at 8%) or a different background. Almost never a shadow |
-| `rounded-2xl` (12-24 px) on everything, or everything a pill | Small, proportional radius (4-8 px); the same on all controls |
-| Icon in a colored square, or icons of mixed sizes, colors or columns | No icon, or one from a single set, 16-18 px, 1.5 stroke, text color, same column |
-| Generic logo: gradient square, glowing orb, sparkle | The name as text, or a flat single-color glyph |
-| Tiny UPPERCASE tracked label ("eyebrow", `NAVIGATION`) | No label if self-explanatory; otherwise sentence case |
-| Weights 700-900, or italics for emphasis | Size and color. Weight 400-600 |
-| Negative tracking on text under 16 px | 0. Tight tracking only on large headings |
-| Mixed number formats (`$48,210` next to `$124,860.40`) | One format, tabular figures |
-| Pills and badges ("sudo · root", "New", "Beta", "✨ Introducing X", `PRO`) | Say it in the sentence or the heading. If truly needed, quiet text |
-| Decorative green/pulsing status dot | Only for a real live state, and with text |
-| Colored stripe on the side of every card | Remove it; only for real alerts |
-| "A · B · C" chains, → arrows on every link | A normal sentence ("Requested 2 min ago; expires in 58") |
-| Loose values (`mt-[13px]`, `h-[31px]`), rows of different heights, big gap on top and cramped below | Multiples of 4. Same things, same height and same gap |
-| Centered hero + 3 icon cards + CTA, or three buttons | The hero element, left-aligned. One primary action and at most one secondary |
-| Hero, headline or visual that would fit any product; blobs, robots, brains, holograms | What this one does and for whom. The visual is the product, not decoration |
-| Inter/Roboto/system-ui "just because", everything in one weight | Choose a family on purpose; if it must be the system font, work the scale and weights |
-| Glassmorphism, glow, halos, noise, text or buttons baked into an image | Flat surface. Text lives in the page, not inside the image |
-| Animation everywhere: fade-up, bounce, `transition-all`, `hover:scale`, animating width/height/top/left | Only in response to an action: color, background, border, opacity or transform, 150-200 ms, no bounce |
-| Emojis as icons or inside labels (✨ 🚀 on every heading) | Text, or icons from one set and stroke |
-| Generic copy: "Unlock", "Supercharge", "Welcome back", "AI insights", "Done! 🎉" | What happens, with this product's data ("Finished without errors at 21:40") |
-| Invented data or claims: "$123,456", "[X]", "10,000+ teams", "10x" | The real number, or nothing |
-| Long placeholder or a change with no reference ("Search for anything…", "+12%!!") | Short label. "+12% vs last month" |
-| Rainbow chart, glowing bars, a sparkline on every stat, identical cards in a row | One main chart; the rest is number, label and change. Different widths |
-| Lots of em dashes and "It's not X. It's Y." sentences | Normal periods and commas; direct sentences |
-| Second wave: cream + serif + terracotta, black + acid green, newspaper look | Don't use them by default; only when the case asks for it |
-
-## 5. Defaults (when nobody says otherwise)
-Dark mode with one warm accent (for example amber `#F9AE24`). If there is a real brand, the brand wins.
-
-- **Layout.** Page, form or text: one left-aligned column, `max-width` ~32-40rem; 20 px side margin on mobile;
-  `padding-top` 8-12vh on large screens. No wrapping card. App or dashboard: the shell fills the viewport (sidebar
-  240-280, padding 24-32, content up to ~1440-1600); don't shrink it to 40rem. Top bar 56-64. Nav rows 32-36, gap
-  2-4; a section label sits closer to its items (8) than to the previous block (24). Landing hero left-aligned, with
-  a real product visual (at least half the width) or the text over that visual. Nav to headline: 96-128 desktop, 48-64 mobile.
-- **Typography.** Body 16-17 px, `line-height` 1.5. Page title 22-28 px, weight 600, `line-height` 1.2,
-  `letter-spacing` -0.01em, `text-wrap: balance`. Landing hero: 36-44 mobile, 56-72 desktop, weight 500-600.
-  Secondary 14-15 px, never < 13 px. Few sizes: 13 / 15 / 17 / 24. Three roles, not ten grays. 400 for body, 500-600
-  for headings, never 700-900. No italic emphasis. Tracking 0 under 16 px. Mono only for code, meta and figures.
-  Inputs ≥ 16 px (otherwise iOS zooms).
-- **Numbers.** `tabular-nums` and one format across the screen.
-- **Color.** Dark: background #111-#161616 (not pure black), text #ececec, gray #9a9a9a, line #2a2a2a. Light: white
-  or near-white background, text #1a1a1a, gray with AA contrast (≥ 4.5:1), line #e5e5e5. Accent on little surface.
-  Check accent contrast: amber passes AA on dark (~10:1) as text or fill, but fails as text on white (~1.9:1), so an
-  amber button carries #1a1a1a text. Green and red only for real state, with text, desaturated. In dark mode, depth
-  comes from surface steps, not shadows.
-- **Spacing.** Scale of 4: 4, 8, 12, 16, 24, 32, 48. 2 px only to center or adjust inside a small control. Inside a
-  control 4-12; between related items 2-8; between groups 12-24; between sections 32-64 (landings 80-128). More air
-  between groups than within. A heading sits closer to its content than to the previous block. Icons in one column,
-  labels on one line, numbers right-aligned.
-- **Radii.** 6 px on buttons, fields and code; 0 on the page. Never 16+ px without a reason. Nested: inner = outer − padding, never under 4.
-- **Shadows.** None by default. If something floats (menu, dialog), one small neutral shadow. No colored shadows.
-- **Buttons.** 44-48 px tall (32-36 in nav). Primary solid: accent with dark text, or ink. Secondary: text or thin
-  border. Label = concrete verb, no trailing period. Visible hover and focus (`:focus-visible`, 2 px outline).
-- **Icons.** Prefer none. If needed: the set the project already has; otherwise one stroke set. 16 or 18 px, 1.5
-  stroke, text color, 8-10 gap, same box so labels align. No color of their own.
-- **Copy.** Plain and direct. Short sentences. No exclamations or emojis. Sentence case, buttons included. Labels,
-  buttons and headings without trailing periods. Real product data.
-- **Dark mode.** Variables in `:root` + `prefers-color-scheme`; `color-scheme: light dark`; `meta theme-color` equal to the background.
-- **Motion.** One curve: `cubic-bezier(0.22, 1, 0.36, 1)`. Hover and press 120-180 ms; menus 160-220 ms. Only color,
-  background, border, opacity and transform. No `transition-all`. Respect `prefers-reduced-motion`.
-
-## 6. Final checklist (real screenshot, mobile and desktop, light and dark)
-In a review, compare the after screenshot with the before one and with the step-1 list.
-- [ ] Is it clear in 3 seconds what matters and what I must do?
-- [ ] Any hue-to-hue gradient, glow, big shadow, wrapping card or nested card left?
-- [ ] Icons in squares, badges, pills, status dots or UPPERCASE labels?
-- [ ] Radii ≤ 8 px, consistent, nesting correct? One accent, with contrast?
-- [ ] Does hierarchy come from size/weight/space? In grayscale, does it read the same?
-- [ ] Is the copy about this product? Buttons with verbs? Errors that say how to fix? Zero invented data?
-- [ ] "·" chains, decorative arrows, exclamations, emojis, "Welcome back" or "AI insights"? Remove.
-- [ ] Spacing on the 4 scale, equal things equal, icons and figures aligned?
-- [ ] Visible focus, targets ≥ 44 px, inputs ≥ 16 px, AA contrast in both modes. Three text roles.
-- [ ] States covered: loading, error, empty, success, expired.
-- [ ] No layout shift, no horizontal overflow at 360 px. No animating width, height, top or left.
-- [ ] If you swap the product name for another, does the screen still work? If yes, the copy or visual lacks a signature.
-- [ ] Final question: "Would a careful designer sign this?" If something is there "just because", remove it.
-
-## References
-- Anthropic, *Improving frontend design through Skills* (distributional convergence, avoiding Inter and violet): https://claude.com/blog/improving-frontend-design-through-skills
-- Official `frontend-design` skill (anthropics/skills): https://github.com/anthropics/skills/tree/main/skills/frontend-design
-- Impeccable, catalog of slop patterns with fixes: https://impeccable.style/slop
-- *How to Fix AI Slop in Web Design, Tell by Tell*: https://capitalandcompute.net/blog/fix-ai-slop-design/
-- *Why Your AI Keeps Building the Same Purple Gradient Website*: https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website
-- The Fountain Institute, *7 Tells that a UI is AI-Generated*: https://pages.thefountaininstitute.com/posts/7-tells-that-a-ui-is-ai-generated
-- *How to fix the AI-generated look in your frontend*: https://dev.to/alanwest/how-to-fix-the-ai-generated-look-in-your-frontend-1ahh
-- Vercel, *Web Interface Guidelines*: https://vercel.com/design/guidelines
-- Wathan and Schoger, *Refactoring UI*: https://www.refactoringui.com/
+## Final checklist (on the screenshot, not the code)
+- [ ] Is it clear in 3 seconds what matters and what to do?
+- [ ] If I swap the product name, would the screen fit another product? If yes, direction is missing.
+- [ ] Is there exactly one memorable thing, with everything else quiet?
+- [ ] Does it fall into a cluster from the table without the brief asking for it?
+- [ ] Real content, with no invented numbers, logos, testimonials, names or feature promises?
+- [ ] Does each figure appear once? Do frequent actions have text, not just an icon?
+- [ ] States covered; visible focus; ≥ 44 px; AA in light and dark; no overflow at 360 px; nothing cut off.
+- [ ] Did you look at a screenshot after the last change?
 
 Includes ideas adapted from unslop (github.com/heydamir/unslop), CC BY 4.0, © heydamir; with changes.
+Sources and license notes in `references/sources.md`.
