@@ -15,7 +15,7 @@ at screenshots**. And what keeps the "AI kit" away is still **removing**: in our
 Sources and tests: `references/sources.md`.
 
 New UI: steps 1–6. Existing UI: "Review mode". Dark screens or mobile apps: `references/dark-mode-and-mobile.md`.
-Copy-paste prompts: `references/prompts.md`.
+Copy-paste prompts: `references/prompts.md`. Motion vocabulary: `references/motion.md`.
 
 ## 1. Brief (written, before opening the editor)
 - **Concrete subject, audience and main task** in one sentence. If the request doesn't say, propose one.
@@ -67,7 +67,9 @@ Copy-paste prompts: `references/prompts.md`.
 - Complete states: loading, empty, error, success, offline. Visible focus, targets ≥ 44 px (48 dp on Android),
   AA contrast in both modes, inputs ≥ 16 px on mobile web.
 - Motion: one orchestrated entrance or none; everything else answers an action (open, confirm, drag). Explicit
-  properties (never `transition: all`), 140–240 ms, respect `prefers-reduced-motion`.
+  properties (never `transition: all`), 140–240 ms, respect `prefers-reduced-motion`. Ask for each animation by
+  name (enter/exit, shared element, layout, morph, spring, stagger, rolling numbers); vocabulary and values in
+  `references/motion.md`.
 
 ## 6. Look (mandatory): screenshot → critique → fix
 Reading the code finds structural bugs; **screenshots find the rest** (cut-off text, collisions, overflow,

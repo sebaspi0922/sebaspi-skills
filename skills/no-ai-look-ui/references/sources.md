@@ -24,6 +24,7 @@
 | Google Design, *Expressive design research* — https://design.google/library/expressive-material-design-google-research | May 2025 | 46 studies, 18,000+ participants; key elements spotted up to 4× faster |
 | UX Brainy, *Dark mode color systems* — https://brainy.ink/paper/dark-mode-color-systems | 2026 | `#121212` ladder (M2), desaturate accents, off-white text |
 | Vercel, *Web Interface Guidelines* — https://vercel.com/design/guidelines | current | Inputs ≥ 16 px, 44 px on mobile, `:focus-visible`, `tabular-nums` |
+| Amish Gadhia (@ux.amish), *Stop telling AI to "animate it"* — https://www.instagram.com/p/Dgqj0JIllbl/ | Dec 2026 | Name the motion technique (shared element, spring, morph, stagger…); values checked against Material 3 motion, Apple HIG Motion, motion.dev and web.dev `prefers-reduced-motion` (`references/motion.md`) |
 | Mobbin MCP — https://mobbin.com/mcp · Refero MCP — https://refero.design/mcp | 2026 | Real screen references for agents |
 
 ## Our A/B test (2026-12-15)
