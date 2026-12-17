@@ -15,7 +15,7 @@ Type: [heading family] for [role]; [text family] for [role].
 The main area / hero shows: [the real object, the figure, the interaction].
 Sections or screens, in order: [closed list]. Don't add others.
 Don't: [3-4 concrete things, e.g. invented testimonials, eyebrows, gradients].
-Data: use only [real data]; if something is missing, leave the gap instead of inventing it.
+Data: use this [real data]; fill anything missing with believable sample values and flag them when you hand it over. No invented testimonials or customer numbers.
 When done, open it in a browser at 390 px and 1440 px, critique what you see and fix it.
 ```
 

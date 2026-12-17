@@ -20,7 +20,7 @@
 ## Recipe (contrast computed)
 1. **Background**: near-black (not `#000` in layered apps). Tinting it slightly toward the brand hue
    (OKLCH L 0.15–0.19, C 0.008–0.014) adds character; a neutral `#121212`–`#161616` also works for work UIs
-   (no judge flagged it in our A/B). What gives it away is pairing it with neon, glow and monospace.
+   too. What gives it away is pairing it with neon, glow and monospace.
 2. **A 3–4 step surface ladder** (+0.04 L each). Higher layers are lighter. Separate with surface before borders;
    borders only where needed, shadows almost never in dark.
 3. **Text**: primary ~0.93–0.95 L (not pure white), secondary ~0.75, tertiary ≥ 4.5:1 on the surface it sits on.
@@ -28,8 +28,8 @@
 4. **Recalibrated accent**: same hue, more lightness and less chroma than in light mode so it doesn't vibrate.
    Use it with meaning (primary action, selection, what needs attention), not on borders or decorative fills.
 5. **Status color without containers**: a real state (damage, missing) goes in the sentence, with color on the
-   word or a small mark, always with text. In our A/B, the version with tonal chips, progress rings and a tinted
-   banner was the one two blind judges called "AI-made".
+   word or a small mark, always with text. Tonal chips, rings and tinted banners are the "dashboard kit"
+   from the defaults table in `SKILL.md`.
 6. `color-scheme: dark`, `meta theme-color` equal to the background; on Android, status and navigation bars match.
 
 Example with a warm amber accent, computed from OKLCH with WCAG contrast:
