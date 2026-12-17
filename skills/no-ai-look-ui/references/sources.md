@@ -34,5 +34,14 @@ pushed "expressive" (tonal status containers, Material 3 Expressive), lost 2/2 a
 chips, progress rings, a giant-number summary card and a tinted banner read as AI. After adding "remove before
 adding" and the "dashboard kit" cluster, it won 3 of 4 judgments. One run per version: a signal, not proof.
 
+## Hill climbing (2026-12-17)
+14 realistic briefs (9 train, 5 held-out test), generator Claude Haiku 5.5 in an agent loop with real Chromium
+screenshots, judge Claude Opus 5.5 with a fixed rubric (16 concrete AI tells, 8 anchored 1–5 scales) plus blind
+pairwise A/B, 2–3 runs per version and a change kept only if it beat the run-to-run noise. Without the skill:
+39.9/100 (default font on 16/18 pages, everything in cards on 13/18); with it: ~73–77. On the 5 held-out briefs, the previous version scored 73.2 and this one 78.2 (3 runs; blind pairs 9–6). What moved the score: a
+table saying when to read each reference, and replacing "leave the gap" with believable, flagged sample data.
+What did not: stricter motion and "memorable" rules; banning scroll reveals removed the tell but lost the
+blind pairwise 9–18 (pages looked flat).
+
 Licenses: ideas adapted from unslop (https://github.com/heydamir/unslop, CC BY 4.0, © heydamir), with changes.
 Official prompts are quoted verbatim with attribution; the rest is original writing.
