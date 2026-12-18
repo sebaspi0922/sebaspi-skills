@@ -17,6 +17,7 @@ New UI: steps 1–5. Existing UI: "Review mode".
 |---|---|
 | has dark mode or is a mobile app | `references/dark-mode-and-mobile.md` |
 | asks for animation, transitions, gestures or a scroll hero | `references/motion.md` |
+| has data, forms or states (loading, empty, error) | `references/ui-vocabulary.md` |
 | is something new and you can browse real sites | `references/references.md` |
 | needs a copy-paste prompt (brief, critique, extract a style from a screenshot) | `references/prompts.md` |
 | reaches the screenshot review | `references/visual-review.md` |
